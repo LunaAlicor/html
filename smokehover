@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Misty Light Card</title>
+  <style>
+    body {
+      background: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    card-content {
+      display: flex;
+      justify-content: center;
+      padding: 50px;
+    }
+
+    card-content > a {
+      position: relative;
+      display: flex;
+      width: 300px;
+      padding: 100px 0;
+
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      text-decoration: none;
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+    }
+
+    card-content > a::before {
+      content: "";
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 350px;
+      height: 350px;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease-out;
+
+      background:
+        radial-gradient(circle at center,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(255, 255, 255, 0.08) 35%,
+          rgba(255, 255, 255, 0.03) 60%,
+          transparent 80%),
+        url("https://upload.wikimedia.org/wikipedia/commons/5/5f/Noise_texture.png");
+
+      background-size: 100% 100%, 180px 180px;
+      mix-blend-mode: screen;
+      filter: blur(35px);
+    }
+
+    card-content > a:hover::before {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <card-content>
+    <a href="#" id="card">Test</a>
+  </card-content>
+
+  <script>
+    const card = document.getElementById("card");
+
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      card.style.setProperty("--x", x + "px");
+      card.style.setProperty("--y", y + "px");
+    });
+  </script>
+
+</body>
+</html>
